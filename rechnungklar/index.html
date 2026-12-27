@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Rechnung erstellen – kostenlos als ZUGFeRD-PDF | RechnungKlar</title>
+  <meta name="description" content="E-Rechnung erstellen ohne Anmeldung und Upload: ZUGFeRD-Rechnung als PDF/A-3 mit XML kostenlos im Browser erzeugen – für Freelancer und kleine Unternehmen.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#1c5d45">
+  <link rel="canonical" href="https://luoguiyang886.github.io/rechnungklar/">
+  <meta property="og:url" content="https://luoguiyang886.github.io/rechnungklar/">
+  <meta property="og:image" content="https://luoguiyang886.github.io/rechnungklar/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RechnungKlar – E-Rechnung erstellen im Browser">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="RechnungKlar">
+  <meta property="og:title" content="E-Rechnung erstellen – kostenlos als ZUGFeRD-PDF">
+  <meta property="og:description" content="ZUGFeRD-Rechnung als PDF/A-3 mit XML direkt im Browser erstellen – kostenlos, ohne Anmeldung und ohne Upload.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://luoguiyang886.github.io/rechnungklar/assets/og-cover.png">
+  <meta name="twitter:title" content="E-Rechnung erstellen – kostenlos als ZUGFeRD-PDF">
+  <meta name="twitter:description" content="ZUGFeRD-Rechnung als PDF/A-3 mit XML direkt im Browser erstellen – kostenlos, ohne Anmeldung und ohne Upload.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "RechnungKlar",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Webbrowser",
+      "inLanguage": "de-DE",
+      "description": "Kostenloser E-Rechnung-Generator für Deutschland: erstellt ZUGFeRD-Rechnungen als PDF/A-3 mit eingebettetem XML direkt im Browser – ohne Anmeldung und ohne Upload.",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ist der E-Rechnung-Generator kostenlos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Sie können Ihre E-Rechnung erstellen und herunterladen, ohne ein Konto anzulegen oder eine Bezahlung einzugeben. Es gibt auch keine versteckte Kostenfalle: Das Tool ist in dieser Version werbefrei und ohne Registrierung nutzbar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Werden meine Rechnungsdaten irgendwo hochgeladen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Die Vorbereitung, Berechnung und XML-Erzeugung laufen vollständig in Ihrem Browser. Ihre Eingaben werden nur lokal in Ihrem Browser gespeichert, damit Sie beim nächsten Besuch weiterarbeiten können. Wenn Sie das nicht möchten, klicken Sie auf „Eingaben leeren“ oder löschen die Websitedaten in den Browser-Einstellungen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist die erzeugte Rechnung standardkonform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der Generator erstellt eine ZUGFeRD-Rechnung nach EN 16931 (Profil EXTENDED) als PDF/A-3 mit eingebettetem XML und prüft die Rechen- und Pflichtregeln lokal. Wichtig: Das ist keine behördliche Zertifizierung und ersetzt keine steuerliche Prüfung. Bei Sonderfällen oder ungewöhnlichen Konstellationen sollten Sie die Rechnung mit Ihrer Buchhaltung oder Steuerberatung abstimmen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was bedeutet PDF/A-3?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PDF/A-3 ist ein PDF-Standard für die langfristige Archivierung. Er erlaubt es, zusätzliche Dateien in ein PDF einzubetten. Genau das nutzt ZUGFeRD: Die sichtbare Rechnung bleibt ein normales PDF, und die XML-Datei liegt als Anlage darin. So können Menschen und Buchhaltungssysteme dieselbe Datei verwenden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich auch nur die XML-Datei herunterladen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Der Button „XML“ erzeugt die reine XML-Datei, ohne PDF. Das kann für Tests, den Import in ein anderes System oder die Übergabe an Ihre Buchhaltung praktisch sein. Für den normalen Versand an Kunden ist in der Regel das ZUGFeRD-PDF mit eingebettetem XML die bequemere Wahl."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Für welche Rechnungen ist der Generator geeignet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In der vorliegenden Version ist das Tool für Rechnungen zwischen Unternehmen in Deutschland ausgelegt: Dienstleistungen und Leistungspositionen mit einem einheitlichen Steuersatz (19 %, 7 % oder § 19 UStG). Für Reverse-Charge, steuerfreie Sonderfälle, Gutschriften oder internationale Rechnungen sind zusätzliche Angaben nötig – diese Fälle deckt der Prototyp noch nicht ab."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ersetzt RechnungKlar eine Steuerberatung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Der Generator hilft Ihnen, eine Rechnung technisch korrekt zu erstellen. Steuerliche oder rechtliche Fragen – etwa ob Ihre Leistung unter einen bestimmten Steuersatz fällt – beantwortet weiterhin Ihr Steuerbüro. Die Rechnung sollte vor dem Versand immer auf die richtigen Angaben für Ihren konkreten Fall geprüft werden."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#" aria-label="RechnungKlar Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 3.8h8.3L18.5 8v12.2H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.2 3.8V8h4.2M9 12.2h6M9 15.5h4" stroke="#c7ddcd" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span>rechnung<i>klar.</i></span>
+      </a>
+      <nav class="nav" id="siteNav" aria-label="Hauptnavigation">
+        <a href="#tool">Generator</a>
+        <a href="#was-ist-e-rechnung">E-Rechnung</a>
+        <a href="#vergleich">ZUGFeRD</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="header-cta" href="#tool" data-focus-tool>
+        Rechnung erstellen
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="siteNav">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= Hero ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Kostenloser E-Rechnung-Generator für Deutschland</div>
+          <h1 id="hero-title">E-Rechnung <span class="subline">erstellen<span class="accent">.</span></span></h1>
+          <p class="lede">
+            <strong>E-Rechnung erstellen</strong>, ohne Anmeldung und ohne Upload: Ihre ZUGFeRD-Rechnung entsteht als PDF/A-3 mit eingebettetem XML direkt in Ihrem Browser. Für Freelancer, Selbstständige und kleine Unternehmen.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#tool" data-focus-tool>
+              Jetzt Rechnung erstellen
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#ablauf">So funktioniert’s</a>
+          </div>
+          <ul class="hero-trust" aria-label="Vorteile">
+            <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Kein Upload</li>
+            <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Keine Anmeldung</li>
+            <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>PDF + XML</li>
+            <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4l3 3 6.6-6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>100 % kostenlos</li>
+          </ul>
+          <div class="hero-meta" aria-label="Technische Einordnung">
+            <span>ZUGFeRD</span><span class="dot"></span><span>PDF/A-3</span><span class="dot"></span><span>EN 16931</span><span class="dot"></span><span>lokal im Browser</span>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-hidden="true">
+          <div class="hero-board">
+            <div class="hero-board-top"><span>Rechnung · Vorschau</span><span>ZUGFeRD bereit</span></div>
+            <div class="hero-sheet">
+              <div class="hs-head">
+                <div class="hs-seller">
+                  <strong>Muster Studio GmbH</strong>
+                  <span>Beispielweg 1 · 10115 Berlin<br>hallo@musterstudio.de</span>
+                </div>
+                <div class="hs-doc">
+                  <b>RECHNUNG</b>
+                  <span>RE-2026-0001</span>
+                </div>
+              </div>
+              <div class="hs-rule"></div>
+              <div class="hs-parties">
+                <div>
+                  <div class="hs-label">Rechnungsempfänger</div>
+                  <strong>Kunde GmbH</strong>
+                  <span>Hauptstraße 5<br>80331 München</span>
+                </div>
+                <div class="hs-meta">
+                  <span>Datum: 28.12.2026</span><br>
+                  <span>Fällig: 11.01.2027</span>
+                </div>
+              </div>
+              <table class="hs-table">
+                <thead><tr><th>Position</th><th>Menge</th><th>Preis</th><th>Betrag</th></tr></thead>
+                <tbody>
+                  <tr><td>Website-Design &amp; Umsetzung</td><td>1 Stk.</td><td>960,00 €</td><td>960,00 €</td></tr>
+                  <tr><td>Laufende Betreuung</td><td>4 Std.</td><td>95,00 €</td><td>380,00 €</td></tr>
+                </tbody>
+              </table>
+              <div class="hs-sum">
+                <div class="hs-sum-box">
+                  <div class="hs-sum-row"><span>Netto</span><b>1.340,00 €</b></div>
+                  <div class="hs-sum-row"><span>zzgl. USt. 19 %</span><b>254,60 €</b></div>
+                  <div class="hs-total"><span>Gesamtbetrag</span><strong>1.594,60 €</strong></div>
+                </div>
+              </div>
+              <div class="hs-pay">
+                <div>Bitte überweisen Sie innerhalb von 14 Tagen.<br><strong>IBAN DE02 1203 0000 0000 2020 51</strong></div>
+                <div>PDF/A-3<br>+ XML eingebettet</div>
+              </div>
+            </div>
+          </div>
+          <div class="float-chip chip-a">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5.2c0 4.4-2.8 8.1-7 9.8-4.2-1.7-7-5.4-7-9.8V6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 12l2.2 2.2 4.2-4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><b>Bleibt im Browser</b><span>kein Upload</span></div>
+          </div>
+          <div class="float-chip chip-b">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 3.8h8.4L19 8.4V20H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.4 3.8v4.6H19M9 12h6M9 15.4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <div><b>PDF + XML</b><span>eine Datei</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Trust band ================= -->
+    <section class="trust-band" aria-label="Warum RechnungKlar">
+      <div class="wrap trust-grid">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7.5a4 4 0 018 0V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <b>Kein Upload</b>
+          <span>Alle Eingaben bleiben auf Ihrem Gerät. Es gibt keinen Server, der Ihre Rechnungsdaten speichert.</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.8-3.4 3.4-5.2 7-5.2s6.2 1.8 7 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <b>Keine Anmeldung</b>
+          <span>Kein Konto, keine E-Mail, keine Mitgliedschaft. Sie öffnen die Seite und legen direkt los.</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.8h8.4L19 8.4V20H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.4 3.8v4.6H19M9 12h6M9 15.4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <b>PDF + XML in einer Datei</b>
+          <span>Sie erhalten ein lesbares PDF/A-3 mit eingebettetem XML – das hybride ZUGFeRD-Format.</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>Sofort einsatzbereit</b>
+          <span>Formular ausfüllen, Vorschau prüfen und die fertige Rechnung herunterladen. Ohne Wartezeit.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Tool ================= -->
+    <section class="tool-section" id="tool" aria-labelledby="tool-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Ihr Rechnungsgenerator</div>
+          <h2 id="tool-title">E-Rechnung erstellen – direkt im Browser.</h2>
+          <p>Tragen Sie Ihre Daten ein: Vorschau, Summen und Pflichtangaben aktualisieren sich sofort. Beim Export wird eine ZUGFeRD-Rechnung als PDF/A-3 mit eingebettetem XML erzeugt.</p>
+        </div>
+
+        <div class="tool-shell">
+          <div class="tool-topbar">
+            <div class="tool-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="export-status" id="exportStatus" role="status" aria-live="polite">Bereit · Ihre Daten bleiben in diesem Browser.</span>
+            </div>
+            <div class="tool-actions">
+              <button class="btn btn-primary" type="button" data-export="pdf">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.2M5 6.9l3 3 3-3M3.5 12.5h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                ZUGFeRD-PDF
+              </button>
+              <button class="btn btn-outline-light" type="button" data-export="xml">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.2 4L2.4 8l2.8 4M10.8 4l2.8 4-2.8 4M9.2 2.8L6.8 13.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                XML
+              </button>
+            </div>
+          </div>
+
+          <div class="tool-grid">
+            <form class="form-pane" id="invoiceForm" autocomplete="off" novalidate>
+              <!-- 01 Seller -->
+              <fieldset class="form-section">
+                <div class="form-section-head">
+                  <span class="form-section-num">01</span>
+                  <h3>Rechnungssteller</h3>
+                </div>
+                <div class="field-grid">
+                  <div class="field full">
+                    <label for="sellerName">Firma oder Name <span class="req">*</span></label>
+                    <input class="input" id="sellerName" type="text" data-bind="seller.name" placeholder="z. B. Muster Studio GmbH" autocomplete="organization">
+                  </div>
+                  <div class="field">
+                    <label for="sellerEmail">E-Mail <span class="muted">(optional)</span></label>
+                    <input class="input" id="sellerEmail" type="email" data-bind="seller.email" placeholder="hallo@beispiel.de" autocomplete="email">
+                  </div>
+                  <div class="field">
+                    <label for="sellerVat">USt-IdNr. <span class="req">*</span></label>
+                    <input class="input" id="sellerVat" type="text" data-bind="seller.vatId" placeholder="DE123456789">
+                  </div>
+                  <div class="field full">
+                    <label for="sellerStreet">Straße und Hausnummer <span class="req">*</span></label>
+                    <input class="input" id="sellerStreet" type="text" data-bind="seller.street" placeholder="Beispielweg 1" autocomplete="street-address">
+                  </div>
+                  <div class="field">
+                    <label for="sellerPostal">PLZ <span class="req">*</span></label>
+                    <input class="input" id="sellerPostal" type="text" data-bind="seller.postal" placeholder="10115" inputmode="numeric">
+                  </div>
+                  <div class="field">
+                    <label for="sellerCity">Ort <span class="req">*</span></label>
+                    <input class="input" id="sellerCity" type="text" data-bind="seller.city" placeholder="Berlin">
+                  </div>
+                  <div class="field full">
+                    <label for="sellerTax">Steuernummer <span class="muted">(alternativ zur USt-IdNr.)</span></label>
+                    <input class="input" id="sellerTax" type="text" data-bind="seller.taxNo" placeholder="12/345/67890">
+                    <p class="field-hint" id="sellerTaxHint">USt-IdNr. oder Steuernummer ist Pflichtangabe.</p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- 02 Buyer -->
+              <fieldset class="form-section">
+                <div class="form-section-head">
+                  <span class="form-section-num">02</span>
+                  <h3>Rechnungsempfänger</h3>
+                </div>
+                <div class="field-grid">
+                  <div class="field full">
+                    <label for="buyerName">Firma oder Name <span class="req">*</span></label>
+                    <input class="input" id="buyerName" type="text" data-bind="buyer.name" placeholder="z. B. Kunde GmbH" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="buyerEmail">E-Mail <span class="muted">(optional)</span></label>
+                    <input class="input" id="buyerEmail" type="email" data-bind="buyer.email" placeholder="buchhaltung@kunde.de">
+                  </div>
+                  <div class="field">
+                    <label for="buyerVat">USt-IdNr. <span class="muted">(optional)</span></label>
+                    <input class="input" id="buyerVat" type="text" data-bind="buyer.vatId" placeholder="DE987654321">
+                  </div>
+                  <div class="field full">
+                    <label for="buyerStreet">Straße und Hausnummer <span class="req">*</span></label>
+                    <input class="input" id="buyerStreet" type="text" data-bind="buyer.street" placeholder="Hauptstraße 5">
+                  </div>
+                  <div class="field">
+                    <label for="buyerPostal">PLZ <span class="req">*</span></label>
+                    <input class="input" id="buyerPostal" type="text" data-bind="buyer.postal" placeholder="80331" inputmode="numeric">
+                  </div>
+                  <div class="field">
+                    <label for="buyerCity">Ort <span class="req">*</span></label>
+                    <input class="input" id="buyerCity" type="text" data-bind="buyer.city" placeholder="München">
+                  </div>
+                  <div class="field full">
+                    <span class="field-label">Land</span>
+                    <div class="field-static">Deutschland · innergemeinschaftliche Sonderfälle folgen später</div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- 03 Invoice details -->
+              <fieldset class="form-section">
+                <div class="form-section-head">
+                  <span class="form-section-num">03</span>
+                  <h3>Rechnungsdetails &amp; Zahlung</h3>
+                </div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="invoiceNumber">Rechnungsnummer <span class="req">*</span></label>
+                    <input class="input" id="invoiceNumber" type="text" data-bind="invoice.number" placeholder="RE-2026-0001">
+                  </div>
+                  <div class="field">
+                    <label for="invoiceDate">Rechnungsdatum <span class="req">*</span></label>
+                    <input class="input" id="invoiceDate" type="date" data-bind="invoice.date">
+                  </div>
+                  <div class="field">
+                    <label for="serviceDate">Leistungsdatum <span class="req">*</span></label>
+                    <input class="input" id="serviceDate" type="date" data-bind="invoice.serviceDate">
+                    <p class="field-hint">Tag der Leistung oder Lieferung.</p>
+                  </div>
+                  <div class="field">
+                    <label for="dueDays">Zahlungsziel <span class="req">*</span></label>
+                    <select class="input select" id="dueDays" data-bind="invoice.dueDays">
+                      <option value="7">7 Tage</option>
+                      <option value="14">14 Tage</option>
+                      <option value="30">30 Tage</option>
+                    </select>
+                    <p class="field-hint">Fälligkeitsdatum wird automatisch berechnet.</p>
+                  </div>
+                  <div class="field">
+                    <label for="iban">IBAN <span class="req">*</span></label>
+                    <input class="input" id="iban" type="text" data-bind="invoice.iban" placeholder="DE02 1203 0000 0000 2020 51">
+                  </div>
+                  <div class="field">
+                    <label for="bic">BIC <span class="muted">(optional)</span></label>
+                    <input class="input" id="bic" type="text" data-bind="invoice.bic" placeholder="BFSWDE33BER">
+                  </div>
+                  <div class="field full">
+                    <span class="field-label">Umsatzsteuer</span>
+                    <div class="tax-options" role="radiogroup" aria-label="Steuersatz auswählen">
+                      <label class="tax-option">
+                        <input type="radio" name="taxMode" value="standard" data-bind="invoice.taxMode">
+                        <span class="tax-card"><span class="tax-rate">19 %</span><span class="tax-name">Regelsteuersatz</span></span>
+                      </label>
+                      <label class="tax-option">
+                        <input type="radio" name="taxMode" value="reduced" data-bind="invoice.taxMode">
+                        <span class="tax-card"><span class="tax-rate">7 %</span><span class="tax-name">ermäßigter Satz</span></span>
+                      </label>
+                      <label class="tax-option">
+                        <input type="radio" name="taxMode" value="small" data-bind="invoice.taxMode">
+                        <span class="tax-card"><span class="tax-rate">0 %</span><span class="tax-name">§ 19 UStG · Kleinunternehmer</span></span>
+                      </label>
+                    </div>
+                    <p class="field-hint">Der gewählte Satz gilt für alle Positionen dieser Rechnung.</p>
+                  </div>
+                </div>
+                <div class="hint-box" id="smallBusinessHint" hidden>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.2M10 6.5v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <span>Bei § 19 UStG wird keine Umsatzsteuer ausgewiesen. Die Rechnung enthält den Hinweis auf die Kleinunternehmerregelung; eine Steuernummer sollte angegeben sein.</span>
+                </div>
+              </fieldset>
+
+              <!-- 04 Items -->
+              <fieldset class="form-section">
+                <div class="form-section-head">
+                  <span class="form-section-num">04</span>
+                  <h3>Positionen</h3>
+                  <span>Netto-Preise in EUR</span>
+                </div>
+                <div class="items-list" id="itemsList"></div>
+                <button class="add-item-btn" id="addItem" type="button">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  Position hinzufügen
+                </button>
+              </fieldset>
+
+              <!-- 05 Notes -->
+              <fieldset class="form-section">
+                <div class="form-section-head">
+                  <span class="form-section-num">05</span>
+                  <h3>Hinweis <span class="muted" style="font-weight:500">(optional)</span></h3>
+                </div>
+                <div class="field">
+                  <label class="sr-only" for="notes">Hinweis auf der Rechnung</label>
+                  <textarea class="input" id="notes" data-bind="invoice.notes" placeholder="z. B. Vielen Dank für Ihren Auftrag."></textarea>
+                </div>
+              </fieldset>
+
+              <div class="form-utils">
+                <span class="form-utils-note">Entwurf wird automatisch lokal in diesem Browser gespeichert.</span>
+                <div style="display:flex;gap:14px;flex-wrap:wrap">
+                  <button class="link-btn" type="button" id="loadSample">Beispiel laden</button>
+                  <button class="link-btn" type="button" id="clearDraft">Eingaben leeren</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Live preview -->
+            <aside class="preview-pane" aria-label="Live-Vorschau der Rechnung">
+              <div class="preview-pane-inner">
+                <div class="preview-head">
+                  <h3>Live-Vorschau</h3>
+                  <span class="preview-live">aktualisiert beim Tippen</span>
+                </div>
+                <div class="preview-frame">
+                  <div class="paper-preview" id="paperPreview">
+                    <div class="pv-top">
+                      <div class="pv-seller">
+                        <span class="pv-seller-name" id="pvSellerName">Muster Studio GmbH</span>
+                        <span class="pv-seller-addr" id="pvSellerAddress">Beispielweg 1 · 10115 Berlin</span>
+                        <span class="pv-seller-contact" id="pvSellerContact">hallo@musterstudio.de · USt-IdNr. DE123456789</span>
+                      </div>
+                      <div class="pv-doc">
+                        <b>RECHNUNG</b>
+                        <div class="pv-doc-meta">
+                          <div class="pv-doc-row"><span>Nr.</span><strong id="pvInvoiceNo">RE-2026-0001</strong></div>
+                          <div class="pv-doc-row"><span>Datum</span><strong id="pvDate">28.12.2026</strong></div>
+                          <div class="pv-doc-row"><span>Fällig</span><strong id="pvDueDate">11.01.2027</strong></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pv-divider"></div>
+                    <div class="pv-parties">
+                      <div>
+                        <div class="pv-label">Rechnungsempfänger</div>
+                        <div class="pv-buyer-name" id="pvBuyerName">Kunde GmbH</div>
+                        <div class="pv-buyer-addr" id="pvBuyerAddress">Hauptstraße 5
+80331 München</div>
+                        <div class="pv-buyer-meta" id="pvBuyerMeta" hidden></div>
+                      </div>
+                      <div>
+                        <div class="pv-label">Leistungsdatum</div>
+                        <div class="pv-buyer-addr" id="pvServiceDate">28.12.2026</div>
+                        <div class="pv-buyer-meta" id="pvDueText">Zahlbar innerhalb von 14 Tagen.</div>
+                      </div>
+                    </div>
+                    <div class="pv-table-head" aria-hidden="true">
+                      <span>Pos</span><span>Beschreibung</span><span>Menge</span><span>Einzelpreis</span><span>Betrag</span>
+                    </div>
+                    <div class="pv-items" id="pvItems"></div>
+                    <div class="pv-summary">
+                      <div class="pv-pay">
+                        <div class="pv-label">Zahlung</div>
+                        <p id="pvPayText">Bitte überweisen Sie den Gesamtbetrag bis zum 11.01.2027.</p>
+                        <div class="pv-pay-row"><span>IBAN</span><strong id="pvIban">DE02 1203 0000 0000 2020 51</strong></div>
+                        <div class="pv-pay-row"><span>BIC</span><strong id="pvBic">BFSWDE33BER</strong></div>
+                        <p id="pvRef">Verwendungszweck: RE-2026-0001</p>
+                      </div>
+                      <div class="pv-totals">
+                        <div class="pv-total-row"><span>Netto</span><strong id="pvSubtotal">1.340,00 €</strong></div>
+                        <div class="pv-total-row"><span id="pvTaxLabel">zzgl. USt. 19 %</span><strong id="pvTax">254,60 €</strong></div>
+                        <div class="pv-grand"><span>Gesamtbetrag</span><strong id="pvTotal">1.594,60 €</strong></div>
+                        <p class="pv-tax-note" id="pvTaxNote" hidden></p>
+                      </div>
+                    </div>
+                    <div class="pv-notes" id="pvNotes">Vielen Dank für Ihren Auftrag.</div>
+                    <div class="pv-footer"><span>Erstellt im Browser · keine Steuerberatung</span><span>ZUGFeRD · PDF/A-3</span></div>
+                  </div>
+                </div>
+                <p class="preview-footnote"><strong>Hinweis zum Prototyp:</strong> Der Export erzeugt ein ZUGFeRD-PDF/A-3 mit eingebettetem XML und prüft die EN-16931-Grundregeln lokal. Keine behördliche Zertifizierung, keine Steuerberatung.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Explainer ================= -->
+    <section class="section section-paper" id="was-ist-e-rechnung" aria-labelledby="explainer-title">
+      <div class="wrap explainer-grid">
+        <div class="explainer-copy">
+          <div class="eyebrow">Kurz erklärt</div>
+          <h2 id="explainer-title">Was ist eine E-Rechnung? ZUGFeRD &amp; PDF/A-3 erklärt</h2>
+          <p>
+            Eine E-Rechnung ist mehr als ein PDF. Sie enthält strukturierte, maschinenlesbare Daten, damit Buchhaltungssysteme Rechnungen automatisch einlesen und prüfen können. In Deutschland hat sich dafür besonders das hybride <strong>ZUGFeRD-Format</strong> etabliert: ein sichtbares PDF, in dem zusätzlich eine XML-Datei nach dem europäischen Standard EN 16931 steckt.
+          </p>
+          <p>
+            Seit 2025 müssen Unternehmen in Deutschland E-Rechnungen empfangen können; für den Versand gelten je nach Größe des Unternehmens Übergangsfristen. Wer heute eine <strong>E-Rechnung erstellen</strong> möchte, braucht kein teures Abo: Für viele kleine Businesses reicht ein sauberer Beleg mit den richtigen Pflichtangaben und dem passenden Dateiformat.
+          </p>
+          <ul class="explainer-list">
+            <li>Mensch und Maschine lesen dieselbe Datei – der Kunde sieht das PDF, die Buchhaltung liest das XML.</li>
+            <li>Die Rechnung wird lokal im Browser erzeugt; es gibt keinen Upload und kein Nutzerkonto.</li>
+            <li>Sie können zusätzlich die reine XML-Datei herunterladen, etwa für Tests oder Ihre Buchhaltung.</li>
+          </ul>
+        </div>
+        <div class="formula-card" aria-label="ZUGFeRD einfach erklärt">
+          <div class="formula-kicker">Das Prinzip hinter ZUGFeRD</div>
+          <div class="formula-row">
+            <div class="formula-box">
+              <span class="fb-tag">Für Menschen</span>
+              <div><strong>PDF/A-3</strong><span>lesbar wie jede Rechnung</span></div>
+            </div>
+            <div class="formula-op" aria-hidden="true">+</div>
+            <div class="formula-box">
+              <span class="fb-tag">Für Systeme</span>
+              <div><strong>XML</strong><span>EN-16931-Daten</span></div>
+            </div>
+            <div class="formula-op" aria-hidden="true">=</div>
+            <div class="formula-box result">
+              <span class="fb-tag">Eine Datei</span>
+              <div><strong>ZUGFeRD</strong><span>PDF mit eingebettetem XML</span></div>
+            </div>
+          </div>
+          <div class="formula-footer">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.4-2.8 8.1-7 9.8-4.2-1.7-7-5.4-7-9.8V6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 12l2.2 2.2 4.2-4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p><strong>Kein Fachwissen nötig:</strong> Sie füllen das Formular aus, wir kümmern uns im Hintergrund um Summen, Steuerausweis und die XML-Struktur. Die fertige Datei liegt sofort auf Ihrem Gerät.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Compare ================= -->
+    <section class="section section-card" id="vergleich" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Formate im Überblick</div>
+          <h2 id="compare-title">ZUGFeRD oder XRechnung? Unterschiede im Überblick</h2>
+          <p>Beide Formate basieren auf EN 16931 – unterscheiden sich aber in Aufbau und Einsatzgebiet. Für Rechnungen zwischen Unternehmen ist ZUGFeRD meist der praktikable Einstieg.</p>
+        </div>
+        <div class="compare-card">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Merkmal</th>
+                <th scope="col">ZUGFeRD</th>
+                <th scope="col">XRechnung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dateiformat</td>
+                <td><span class="tag hot">PDF/A-3 + XML</span> Eine hybride Datei, die sich wie ein normales PDF öffnen und drucken lässt.</td>
+                <td><span class="tag">XML</span> Reine XML-Datei nach CII oder UBL, für die maschinelle Verarbeitung gedacht.</td>
+              </tr>
+              <tr>
+                <td>Typischer Einsatz</td>
+                <td>Rechnungen zwischen Geschäftskunden (B2B), Dienstleistungen und Handwerk.</td>
+                <td>Rechnungen an öffentliche Auftraggeber (B2G), zum Beispiel Ämter und Kommunen.</td>
+              </tr>
+              <tr>
+                <td>Lesbarkeit</td>
+                <td>Der Mensch sieht eine vollständige Rechnung; die XML-Daten stecken unsichtbar in der Datei.</td>
+                <td>Für Menschen ohne Rechnungssoftware nicht direkt lesbar; der Empfänger braucht ein System.</td>
+              </tr>
+              <tr>
+                <td>In diesem Generator</td>
+                <td><span class="tag hot">Enthalten</span> ZUGFeRD-PDF/A-3 mit eingebettetem XML, zusätzlich als separate XML-Datei.</td>
+                <td><span class="tag">Nicht in dieser Vorschau</span> XRechnung für öffentliche Auftraggeber ist nicht Teil des Prototyps.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="compare-note">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v4.2M10 6.5v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>Einfach gesagt: Wenn Sie eine Rechnung an ein Unternehmen in Deutschland schicken und möchten, dass der Kunde sie sowohl sehen als auch digital weiterverarbeiten kann, ist ZUGFeRD die naheliegende Wahl. Sonderfälle – etwa Reverse-Charge oder internationale Rechnungen – sollten Sie vorher mit Ihrer Steuerberatung klären.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Steps ================= -->
+    <section class="section section-paper" id="ablauf" aria-labelledby="steps-title">
+      <div class="wrap">
+        <div class="section-head center">
+          <div class="eyebrow">In drei Schritten</div>
+          <h2 id="steps-title">E-Rechnung in 3 Schritten erstellen.</h2>
+          <p>Kein Einrichten, kein Kundenkonto, keine Wartezeit auf eine Freigabe. Sie bleiben die ganze Zeit auf derselben Seite.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3>Daten eintragen</h3>
+            <p>Fügen Sie Rechnungssteller, Empfänger, Positionen und Zahlungsdaten in das Formular ein. Die Felder sind so angeordnet, wie Sie sie auch auf einer klassischen Rechnung wiederfinden.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3>Vorschau prüfen</h3>
+            <p>Die Live-Vorschau zeigt sofort, wie Ihre Rechnung aussieht. Summen, Steuer und Fälligkeitsdatum werden automatisch berechnet – so erkennen Sie Tippfehler, bevor der Beleg entsteht.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3>Herunterladen</h3>
+            <p>Klicken Sie auf „ZUGFeRD-PDF“ oder „XML“. Die Datei wird direkt in Ihrem Browser erzeugt und gespeichert. Danach können Sie sie an den Kunden senden oder online ablegen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Audience ================= -->
+    <section class="section section-card" aria-labelledby="audience-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Charakterkopf, Handwerksbetrieb, Agentur</div>
+          <h2 id="audience-title">Für wen ist der E-Rechnung-Generator?</h2>
+          <p>Für alle, die eine einfache, lesbare E-Rechnung brauchen und keine Lust auf Komplexität oder monatliche Kosten haben.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card">
+            <div class="audience-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 20V9.2L12 5l7 4.2V20" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 20v-5h5v5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+            <div><h3>Freelancer &amp; Selbstständige</h3><p>Sie arbeiten allein und möchten für jede Rechnung nur wenige Minuten brauchen. Formular ausfüllen, PDF sichern, fertig.</p></div>
+          </article>
+          <article class="audience-card">
+            <div class="audience-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M4 12h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <div><h3>Kleine Unternehmen &amp; GmbHs</h3><p>Sie stellen regelmäßig Rechnungen an Geschäftskunden und brauchen einen unkomplizierten Beleg für die eigene Buchhaltung.</p></div>
+          </article>
+          <article class="audience-card">
+            <div class="audience-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17l5-5 4 3 7-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <div><h3>Handwerk &amp; Dienstleister</h3><p>Vom Beratungshonorar bis zur Pauschalleistung: Positionen lassen sich flexibel anpassen und mit Steuersatz sauber ausweisen.</p></div>
+          </article>
+          <article class="audience-card">
+            <div class="audience-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3.8h8.4L19 8.4V20H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.4 3.8v4.6H19M9 12h6M9 15.4h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <div><h3>Test, Pilot &amp; erste Schritte</h3><p>Sie möchten ZUGFeRD ausprobieren, bevor Sie ein Abo abschließen. Hier erzeugen Sie eine Datei ohne Vertrag und ohne Risiko.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section section-paper" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head center">
+          <div class="eyebrow">Häufige Fragen</div>
+          <h2 id="faq-title">Häufige Fragen zur E-Rechnung</h2>
+          <p>Die wichtigsten Antworten zu Kosten, Datenschutz und Format – kurz und ohne Fachchinesisch.</p>
+        </div>
+        <div class="faq-wrap">
+          <details class="faq-item" open>
+            <summary>Ist der E-Rechnung-Generator kostenlos?</summary>
+            <div class="faq-answer"><p>Ja. Sie können Ihre E-Rechnung erstellen und herunterladen, ohne ein Konto anzulegen oder eine Bezahlung einzugeben. Es gibt auch keine versteckte Kostenfalle: Das Tool ist in dieser Version werbefrei und ohne Registrierung nutzbar.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Werden meine Rechnungsdaten irgendwo hochgeladen?</summary>
+            <div class="faq-answer"><p>Nein. Die Vorbereitung, Berechnung und XML-Erzeugung laufen vollständig in Ihrem Browser. Ihre Eingaben werden nur lokal in Ihrem Browser gespeichert, damit Sie beim nächsten Besuch weiterarbeiten können. Wenn Sie das nicht möchten, klicken Sie auf „Eingaben leeren“ oder löschen die Websitedaten in den Browser-Einstellungen.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Ist die erzeugte Rechnung standardkonform?</summary>
+            <div class="faq-answer"><p>Der Generator erstellt eine ZUGFeRD-Rechnung nach EN 16931 (Profil EXTENDED) als PDF/A-3 mit eingebettetem XML und prüft die Rechen- und Pflichtregeln lokal. Wichtig: Das ist keine behördliche Zertifizierung und ersetzt keine steuerliche Prüfung. Bei Sonderfällen oder ungewöhnlichen Konstellationen sollten Sie die Rechnung mit Ihrer Buchhaltung oder Steuerberatung abstimmen.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Was bedeutet PDF/A-3?</summary>
+            <div class="faq-answer"><p>PDF/A-3 ist ein PDF-Standard für die langfristige Archivierung. Er erlaubt es, zusätzliche Dateien in ein PDF einzubetten. Genau das nutzt ZUGFeRD: Die sichtbare Rechnung bleibt ein normales PDF, und die XML-Datei liegt als Anlage darin. So können Menschen und Buchhaltungssysteme dieselbe Datei verwenden.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Kann ich auch nur die XML-Datei herunterladen?</summary>
+            <div class="faq-answer"><p>Ja. Der Button „XML“ erzeugt die reine XML-Datei, ohne PDF. Das kann für Tests, den Import in ein anderes System oder die Übergabe an Ihre Buchhaltung praktisch sein. Für den normalen Versand an Kunden ist in der Regel das ZUGFeRD-PDF mit eingebettetem XML die bequemere Wahl.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Für welche Rechnungen ist der Generator geeignet?</summary>
+            <div class="faq-answer"><p>In der vorliegenden Version ist das Tool für Rechnungen zwischen Unternehmen in Deutschland ausgelegt: Dienstleistungen und Leistungspositionen mit einem einheitlichen Steuersatz (19 %, 7 % oder § 19 UStG). Für Reverse-Charge, steuerfreie Sonderfälle, Gutschriften oder internationale Rechnungen sind zusätzliche Angaben nötig – diese Fälle deckt der Prototyp noch nicht ab.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Ersetzt RechnungKlar eine Steuerberatung?</summary>
+            <div class="faq-answer"><p>Nein. Der Generator hilft Ihnen, eine Rechnung technisch korrekt zu erstellen. Steuerliche oder rechtliche Fragen – etwa ob Ihre Leistung unter einen bestimmten Steuersatz fällt – beantwortet weiterhin Ihr Steuerbüro. Die Rechnung sollte vor dem Versand immer auf die richtigen Angaben für Ihren konkreten Fall geprüft werden.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="section section-paper" aria-label="Rechnung starten" style="padding-top:0">
+      <div class="wrap">
+        <div class="cta-band">
+          <div class="cta-inner">
+            <div>
+              <div class="eyebrow light">Bereit für die nächste Rechnung?</div>
+              <h2>Ihre E-Rechnung in wenigen Minuten.</h2>
+              <p>Kein Konto, kein Upload, kein Abo. Füllen Sie das Formular aus und laden Sie Ihr ZUGFeRD-PDF direkt herunter.</p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn-primary" href="#tool" data-focus-tool>
+                E-Rechnung erstellen
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <small>100 % im Browser · kostenlos</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="footer-brand" href="#" aria-label="RechnungKlar Startseite">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 3.8h8.3L18.5 8v12.2H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.2 3.8V8h4.2M9 12.2h6M9 15.5h4" stroke="#c7ddcd" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span>rechnung<i>klar.</i></span>
+        </a>
+        <div class="footer-links">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+          <a href="kontakt.html">Kontakt</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-note">Unabhängiges E-Rechnung-Tool (Arbeitstitel)<br>Keine Steuer- oder Rechtsberatung.</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
