@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Rechnung prüfen – XRechnung &amp; ZUGFeRD | RechnungKlar</title>
+  <meta name="description" content="E-Rechnung prüfen ohne Upload: XRechnung XML und ZUGFeRD PDF lokal im Browser auf Pflichtfelder, Format und Lesbarkeit prüfen. Kostenlos, ohne Anmeldung.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://luoguiyang886.github.io/rechnungklar/e-rechnung-pruefen/">
+  <meta property="og:url" content="https://luoguiyang886.github.io/rechnungklar/e-rechnung-pruefen/">
+  <meta name="theme-color" content="#0f1511">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="RechnungKlar">
+  <meta property="og:title" content="E-Rechnung prüfen – XRechnung &amp; ZUGFeRD lokal prüfen">
+  <meta property="og:description" content="XRechnung XML und ZUGFeRD PDF lokal im Browser prüfen: Format, Pflichtfelder und Lesbarkeit. Ohne Upload, ohne Anmeldung.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="E-Rechnung prüfen – XRechnung &amp; ZUGFeRD lokal prüfen">
+  <meta name="twitter:description" content="XRechnung XML und ZUGFeRD PDF lokal im Browser prüfen: Format, Pflichtfelder und Lesbarkeit. Ohne Upload, ohne Anmeldung.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/pruefer.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "RechnungKlar E-Rechnung-Prüfstand",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Webbrowser",
+      "inLanguage": "de-DE",
+      "description": "Kostenloses Browser-Werkzeug zum lokalen Prüfen von XRechnung-XML und ZUGFeRD-PDF auf Format, Pflichtfelder und Lesbarkeit.",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ist die E-Rechnung-Prüfung kostenlos?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ja. Die Prüfung läuft direkt im Browser und kostet nichts. Es gibt keine Anmeldung, keine Testphase und keine versteckte Bezahlschranke." }
+        },
+        {
+          "@type": "Question",
+          "name": "Werden meine Rechnungsdaten hochgeladen?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Datei wird lokal in Ihrem Browser gelesen. Das XML bleibt auf dem Gerät, es gibt keinen Upload an einen Server und keine Speicherung in einem Konto." }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Dateiformate kann ich prüfen?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sie können XRechnung- und ZUGFeRD-/Factur-X-XML-Dateien einfügen oder eine ZUGFeRD-/Factur-X-PDF auswählen, die ein eingebettetes XML enthält. Reine Scan-PDFs ohne XML werden nicht als E-Rechnung erkannt." }
+        },
+        {
+          "@type": "Question",
+          "name": "Bedeutet lesbar auch offiziell gültig?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Seite prüft technische Grundlagen wie XML-Struktur, erkennbares Format und zentrale Pflichtfelder. Sie ersetzt keine KoSIT-Schematron-Prüfung, keine PDF/A-3-Zertifizierung und keine steuerliche Beratung." }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum fehlt manchmal die Leitweg-ID?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Die Leitweg-ID ist vor allem für Rechnungen an öffentliche Auftraggeber relevant. Fehlt sie, kann das bei B2B-Rechnungen unauffällig sein. Die Prüfung zeigt sie deshalb als Hinweis und nicht pauschal als harten Fehler." }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich die Rechnung hier auch erstellen?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ja. Auf der Generator-Seite lässt sich eine ZUGFeRD-Rechnung als PDF/A-3 mit XML direkt im Browser erstellen. Der Prüfstand und der Generator sind getrennte Werkzeuge, beide ohne Upload." }
+        },
+        {
+          "@type": "Question",
+          "name": "Was mache ich, wenn der Prüfstand einen Fehler meldet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Der Befund nennt das betroffene Feld und einen Korrekturhinweis. Korrigieren Sie die Angabe in Ihrer Rechnungssoftware, exportieren Sie die Datei erneut und lassen Sie sie noch einmal prüfen." }
+        },
+        {
+          "@type": "Question",
+          "name": "Prüft der Prüfstand offiziell nach KoSIT?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nein. Dieser Prüfstand leistet eine technische Basisprüfung und ersetzt keine vollständige KoSIT-Schematron-Prüfung oder förmliche Zertifizierung." }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum heißt es Basisprüfung?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Weil nur Aussagen getroffen werden, die tatsächlich belegt werden können: Datei gelesen, Format erkannt, zentrale Felder geprüft. Eine steuerliche Prüfung findet nicht statt." }
+        },
+        {
+          "@type": "Question",
+          "name": "Funktioniert das auch auf dem Smartphone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ja. Die Seite ist für schmale Bildschirme gebaut. Datei auswählen oder XML einfügen funktioniert im mobilen Browser genauso; die Prüfung bleibt lokal." }
+        },
+        {
+          "@type": "Question",
+          "name": "Speichert der Prüfstand meine Datei?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Datei wird nur im Arbeitsspeicher des Browsers gelesen. Es gibt keinen Server-Upload, keine Datenbank und kein Konto, in dem die Rechnung später auftaucht." }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich mehrere Dateien nacheinander prüfen?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ja. Wählen Sie die nächste Datei aus oder ziehen Sie sie in das Feld. Der Prüfbericht wird jeweils ersetzt. Eine Stapelverarbeitung gibt es in dieser Basisversion nicht." }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="p-page">
+  <header class="site-header p-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="RechnungKlar Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 3.8h8.3L18.5 8v12.2H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.2 3.8V8h4.2M9 12.2h6M9 15.5h4" stroke="#c7ddcd" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span>rechnung<i>klar.</i></span>
+      </a>
+      <nav class="nav" id="siteNav" aria-label="Hauptnavigation">
+        <a href="../index.html">Generator</a>
+        <a href="#pruefer" aria-current="page">Prüfen</a>
+        <a href="#umfang">Prüfumfang</a>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="header-cta" href="../index.html">
+        Rechnung erstellen
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="siteNav">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= Prüfstand ================= -->
+    <section class="p-stage" id="pruefer" aria-labelledby="hero-title">
+      <div class="wrap p-stage-head">
+        <div class="p-stage-title">
+          <div class="p-kicker"><span class="p-live-dot" aria-hidden="true"></span> Prüfstand · E-Rechnung prüfen · DE 2026</div>
+          <h1 id="hero-title">E-Rechnung prüfen<span class="p-h1-dot">.</span></h1>
+          <p class="p-stage-lede">XRechnung-XML oder ZUGFeRD-PDF hier ablegen. Der Prüfstand liest Format, Pflichtfelder und Rechnungsdaten direkt im Browser – ohne Upload und ohne Konto.</p>
+        </div>
+        <dl class="p-spec-list" aria-label="Prüfstand auf einen Blick">
+          <div><dt>Formate</dt><dd>XRechnung UBL · ZUGFeRD CII</dd></div>
+          <div><dt>Ausführung</dt><dd>lokal im Browser</dd></div>
+          <div><dt>Grenze</dt><dd>Basisprüfung, keine KoSIT-Zertifizierung</dd></div>
+        </dl>
+      </div>
+
+      <div class="wrap p-console">
+        <div class="p-console-top">
+          <span>Prüfstand / 01</span>
+          <span class="p-console-live"><i aria-hidden="true"></i> Lokal · kein Upload</span>
+        </div>
+
+        <div class="p-console-grid">
+          <div class="p-bay">
+            <div class="p-bay-head">
+              <span>01 / Eingabe</span>
+              <span class="p-bay-tools">
+                <span class="p-file-name" id="reportFileName"></span>
+                <a class="p-btn-link" href="#reportContent">Zum Bericht</a>
+                <button class="p-btn-link" id="resetBtn" type="button">Zurücksetzen</button>
+              </span>
+            </div>
+            <div class="p-tabs" role="tablist" aria-label="Eingabeart">
+              <button class="p-tab active" id="tabFile" type="button" role="tab" aria-selected="true" aria-controls="filePanel" tabindex="0" data-tab="file">Datei</button>
+              <button class="p-tab" id="tabPaste" type="button" role="tab" aria-selected="false" aria-controls="pastePanel" tabindex="-1" data-tab="paste">XML einfügen</button>
+            </div>
+
+            <div id="filePanel" role="tabpanel" aria-labelledby="tabFile">
+              <label class="p-drop" id="dropZone" for="fileInput" tabindex="0">
+                <input id="fileInput" type="file" accept=".xml,.pdf,application/xml,application/pdf" hidden>
+                <span class="p-drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15.5v2.2A2.3 2.3 0 0 0 7.3 20h9.4a2.3 2.3 0 0 0 2.3-2.3v-2.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <b>Rechnung hier ablegen</b>
+                <span>XML oder ZUGFeRD-PDF · klicken oder hineinziehen</span>
+                <span class="p-drop-types">Bleibt auf diesem Gerät</span>
+              </label>
+
+              <div class="p-cases-label">Oder einen Fall ausprobieren</div>
+              <div class="p-cases">
+                <button class="p-case" id="sampleBtn" type="button">
+                  <span class="p-case-tag">OK</span>
+                  <span><b>Beispiel ohne Befund</b><em>ZUGFeRD CII · 1 Position</em></span>
+                </button>
+                <button class="p-case p-case-error" id="errorSampleBtn" type="button">
+                  <span class="p-case-tag">FEHLER</span>
+                  <span><b>Fehlerfall testen</b><em>3 Pflichtfelder fehlen</em></span>
+                </button>
+              </div>
+              <p class="p-sample-download"><a href="beispiel-facturx.xml" download>Beispiel-XML herunterladen</a></p>
+
+              <p class="p-privacy">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.2 16 4.8v4.6c0 3.8-2.4 6.6-6 8.4-3.6-1.8-6-4.6-6-8.4V4.8L10 2.2Z" stroke="currentColor" stroke-width="1.5"/><path d="m7.2 9.8 1.9 1.9 3.7-3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Analyse ausschließlich im Browser. Kein Upload, kein Server, keine Speicherung.</span>
+              </p>
+            </div>
+
+            <div id="pastePanel" role="tabpanel" aria-labelledby="tabPaste" hidden>
+              <label class="sr-only" for="xmlInput">XML-Inhalt einfügen</label>
+              <textarea class="p-textarea" id="xmlInput" spellcheck="false" placeholder="&lt;?xml version=&quot;1.0&quot;?&gt;&#10;&lt;rsm:CrossIndustryInvoice …&gt;"></textarea>
+              <div class="p-paste-actions">
+                <button class="p-btn-small" id="pasteCheck" type="button">XML prüfen</button>
+                <button class="p-btn-link" id="pasteSample" type="button">Beispiel einfügen</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-report-pane">
+            <div class="p-report-head">
+              <div class="p-report-title"><b>Prüfbericht</b><span>02 / Ergebnis</span></div>
+              <span class="p-pill" id="reportState">wartet</span>
+            </div>
+
+            <div class="p-empty" id="emptyReport">
+              <div class="p-empty-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <b>Noch keine Datei geprüft.</b>
+              <p>Wählen Sie eine XRechnung oder ZUGFeRD-PDF aus. Der Bericht erscheint hier, sobald die Datei lokal gelesen wurde.</p>
+              <span class="p-empty-mono">Nichts wird hochgeladen</span>
+            </div>
+            <div class="sr-only" id="reportLive" role="status" aria-live="polite"></div>
+
+            <div id="reportContent" tabindex="-1" hidden>
+              <div class="p-verdict" id="verdictBlock"></div>
+              <dl class="p-field-grid" id="fieldGrid"></dl>
+              <ul class="p-check-list" id="checkList"></ul>
+              <p class="p-disclaimer">Technische Basisprüfung. Keine behördliche Zertifizierung, keine KoSIT-Schematron-Prüfung und keine Steuer- oder Rechtsberatung. Kritische Rechnungen bitte mit Buchhaltung oder Steuerberatung abgleichen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap p-stage-foot">
+        <span><b>01</b> XRechnung XML direkt gelesen</span>
+        <span><b>02</b> ZUGFeRD XML aus PDF extrahiert</span>
+        <span><b>03</b> Kein Server · kein Konto</span>
+        <span><b>04</b> Konkrete Pflichtfeld-Hinweise</span>
+      </div>
+    </section>
+
+    <!-- ================= Prüfumfang ================= -->
+    <section class="p-sheet" id="umfang" aria-labelledby="scope-title">
+      <div class="wrap">
+        <div class="p-sheet-head">
+          <div>
+            <div class="p-label">02 / Prüfumfang</div>
+            <h2 id="scope-title">Was der Prüfstand sieht – und was nicht.</h2>
+          </div>
+          <p>Ein ehrlicher Prüfstand sagt nicht nur, was er kann, sondern auch, wo seine Grenzen liegen. Deshalb steht hier beides nebeneinander – ohne „100 % konform“-Versprechen.</p>
+        </div>
+
+        <div class="p-sheet-grid">
+          <div class="p-sheet-copy">
+            <p>Eine E-Rechnung kann optisch perfekt aussehen und trotzdem am Empfängersystem scheitern. Der häufigste Grund ist nicht die Optik, sondern ein fehlendes Feld, ein falsches Format oder eine PDF ohne eingebettetes XML. Genau dort setzt der Prüfstand an.</p>
+            <p>Er öffnet XRechnung-XML und ZUGFeRD-PDF, erkennt das Format und zeigt die zentralen Rechnungsdaten im Prüfbericht. In einer ZUGFeRD-PDF sucht er die Rechnungs-XML. Ist der Hauptanhang nicht eindeutig, können Sie die gewünschte XML separat prüfen.</p>
+            <p>Danach prüft er, ob Rechnungsnummer, Rechnungsdatum, Verkäufer, Käufer, mindestens eine Position, Währung und Gesamtbetrag vorhanden sind. Fehlt etwas, nennt er das Feld und einen konkreten Korrekturhinweis. Das ist bewusst eine technische Basisprüfung – kein Zertifikat.</p>
+            <p>Warum lokal? Rechnungen enthalten Preise, Kunden und Umsatzdaten. Wer eine E-Rechnung prüfen will, muss sie nicht erst in ein fremdes Upload-Formular legen. Der Prüfstand liest die Datei dort, wo sie schon liegt: in Ihrem Browser.</p>
+            <p>Auch für Empfänger ist der Blick nützlich. Sie sehen schnell, ob eine gelieferte Datei überhaupt ein maschinenlesbares XML enthält, bevor sie in die Buchhaltung wandert. Für die formelle Freigabe bleibt die Buchhaltung oder Steuerberatung die letzte Instanz.</p>
+          </div>
+
+          <div class="p-spec-table" role="table" aria-label="Prüfumfang">
+            <div class="p-spec-thead" role="row"><span role="columnheader">Bereich</span><span role="columnheader">Status</span></div>
+            <div class="p-spec-tr" role="row"><span role="cell">XML-Struktur &amp; Lesbarkeit</span><b role="cell" class="p-status ok">wird geprüft</b></div>
+            <div class="p-spec-tr" role="row"><span role="cell">XRechnung (UBL) / ZUGFeRD (CII)</span><b role="cell" class="p-status ok">wird erkannt</b></div>
+            <div class="p-spec-tr" role="row"><span role="cell">Rechnungsnummer, Datum, Parteien</span><b role="cell" class="p-status ok">wird geprüft</b></div>
+            <div class="p-spec-tr" role="row"><span role="cell">Positionen, Währung, Gesamtbetrag</span><b role="cell" class="p-status ok">wird geprüft</b></div>
+            <div class="p-spec-tr" role="row"><span role="cell">Eingebettetes XML in ZUGFeRD-PDF</span><b role="cell" class="p-status ok">wird extrahiert</b></div>
+            <div class="p-spec-tr" role="row"><span role="cell">USt-IdNr. / Leitweg-ID</span><b role="cell" class="p-status hint">Hinweis</b></div>
+            <div class="p-spec-tr" role="row"><span role="cell">KoSIT-Schematron, PDF/A-3, Steuerrecht</span><b role="cell" class="p-status no">nicht geprüft</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Befund ================= -->
+    <section class="p-finding" id="befund" aria-labelledby="finding-title">
+      <div class="wrap p-finding-grid">
+        <div class="p-finding-copy">
+          <div class="p-label">03 / Befund</div>
+          <h2 id="finding-title">Nicht „irgendwie schief“, sondern konkret.</h2>
+          <p>Ein guter Prüfbericht sagt Ihnen, welches Feld fehlt, wo es im XML sitzt und was Sie tun können. Der Fehlerfall-Button im Prüfstand erzeugt genau diesen Bericht – mit drei fehlenden Pflichtfeldern.</p>
+          <p>So sehen Sie vor der ersten Prüfung, wie der Prüfstand arbeitet. Der Bericht nennt keine erfundenen Behörden-Codes: Er bleibt bei dem, was er tatsächlich prüfen kann.</p>
+          <p>Wenn Sie eine E-Rechnung prüfen, zählt nicht die Zahl der Warnungen, sondern ob Sie danach wissen, was zu tun ist. Deshalb steht bei jedem Fehler ein Feldpfad und eine kurze Korrektur. Sie können den Hinweis direkt an Ihre Rechnungssoftware oder an den Rechnungssteller weitergeben.</p>
+        </div>
+
+        <div class="p-evidence" aria-label="Beispielbefund">
+          <div class="p-evidence-top"><span>Beispielbefund / Fehlerfall</span><span class="p-evidence-count">3 Fehler</span></div>
+          <div class="p-evidence-issue">
+            <span class="p-issue-tag">Fehler 01</span>
+            <h3>Rechnungsnummer fehlt</h3>
+            <p>Die Rechnung hat keine ID. Ohne Rechnungsnummer lässt sie sich beim Empfänger nicht eindeutig zuordnen.</p>
+            <div class="p-issue-fix"><span>Korrektur</span><code>ExchangedDocument/ID</code></div>
+          </div>
+          <div class="p-evidence-issue">
+            <span class="p-issue-tag">Fehler 02</span>
+            <h3>Verkäufername fehlt</h3>
+            <p>Der Rechnungssteller ist leer. Das Empfängersystem kann die Rechnung nicht zuordnen.</p>
+            <div class="p-issue-fix"><span>Korrektur</span><code>SellerTradeParty/Name</code></div>
+          </div>
+          <div class="p-evidence-issue">
+            <span class="p-issue-tag">Fehler 03</span>
+            <h3>Gesamtbetrag fehlt</h3>
+            <p>Die Summe wurde nicht gefunden. Prüfen Sie, ob der Gesamtbetrag im XML gesetzt wurde.</p>
+            <div class="p-issue-fix"><span>Korrektur</span><code>GrandTotalAmount</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Ablauf ================= -->
+    <section class="p-flow" id="ablauf" aria-labelledby="flow-title">
+      <div class="wrap">
+        <div class="p-sheet-head">
+          <div>
+            <div class="p-label">04 / Ablauf</div>
+            <h2 id="flow-title">Drei Schritte. Kein Papierkram.</h2>
+          </div>
+          <p>Der Ablauf ist absichtlich kurz. Sie müssen nichts installieren, kein Konto anlegen und keine Datei in die Cloud legen.</p>
+        </div>
+        <div class="p-flow-list">
+          <div class="p-flow-row">
+            <span class="p-flow-num">01</span>
+            <div><h3>Datei ablegen</h3><p>Ziehen Sie eine XRechnung-XML oder eine ZUGFeRD-/Factur-X-PDF in das Feld. Alternativ fügen Sie den XML-Inhalt direkt im Tab „XML einfügen“ ein.</p></div>
+            <span class="p-flow-meta">XML · PDF</span>
+          </div>
+          <div class="p-flow-row">
+            <span class="p-flow-num">02</span>
+            <div><h3>Lokal lesen lassen</h3><p>Der Browser erkennt das Format, extrahiert bei Bedarf die eingebettete XML und prüft die zentralen Pflichtfelder. Kein Upload, keine Wartezeit auf einen Server.</p></div>
+            <span class="p-flow-meta">lokal</span>
+          </div>
+          <div class="p-flow-row">
+            <span class="p-flow-num">03</span>
+            <div><h3>Befund ansehen</h3><p>Sie sehen Rechnungsnummer, Datum, Parteien, Summe und Positionen sowie eine klare Liste mit bestandenen Prüfungen, Hinweisen und Korrekturen.</p></div>
+            <span class="p-flow-meta">0 Upload</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="p-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap p-faq-wrap">
+        <div class="p-faq-intro">
+          <div class="p-label">05 / FAQ</div>
+          <h2 id="faq-title">Häufige Fragen zum Prüfstand.</h2>
+          <p>Kurz, direkt und ohne Kleingedrucktes. Wenn eine Frage offen bleibt, hilft ein Blick in die FAQ des Generators oder eine Nachricht über die Kontaktseite.</p>
+        </div>
+        <div>
+          <details class="p-faq-item" open>
+            <summary>Ist die E-Rechnung-Prüfung kostenlos?</summary>
+            <p>Ja. Die Prüfung läuft direkt im Browser und kostet nichts. Es gibt keine Anmeldung, keine Testphase und keine versteckte Bezahlschranke.</p>
+          </details>
+          <details class="p-faq-item">
+            <summary>Werden meine Rechnungsdaten hochgeladen?</summary>
+            <p>Nein. Die Datei wird lokal in Ihrem Browser gelesen. Das XML bleibt auf dem Gerät, es gibt keinen Upload an einen Server und keine Speicherung in einem Konto.</p>
+          </details>
+          <details class="p-faq-item">
+            <summary>Welche Dateiformate kann ich prüfen?</summary>
+            <p>Sie können XRechnung- und ZUGFeRD-/Factur-X-XML-Dateien einfügen oder eine ZUGFeRD-/Factur-X-PDF auswählen, die ein eingebettetes XML enthält. Reine Scan-PDFs ohne XML werden nicht als E-Rechnung erkannt.</p>
+          </details>
+          <details class="p-faq-item">
+            <summary>Bedeutet „lesbar“ auch offiziell gültig?</summary>
+            <p>Nein. Die Seite prüft technische Grundlagen wie XML-Struktur, erkennbares Format und zentrale Pflichtfelder. Sie ersetzt keine KoSIT-Schematron-Prüfung, keine PDF/A-3-Zertifizierung und keine steuerliche Beratung.</p>
+          </details>
+          <details class="p-faq-item">
+            <summary>Warum fehlt manchmal die Leitweg-ID?</summary>
+            <p>Die Leitweg-ID ist vor allem für Rechnungen an öffentliche Auftraggeber relevant. Fehlt sie, kann das bei B2B-Rechnungen unauffällig sein. Die Prüfung zeigt sie deshalb als Hinweis und nicht pauschal als harten Fehler.</p>
+          </details>
+          <details class="p-faq-item">
+            <summary>Kann ich die Rechnung hier auch erstellen?</summary>
+            <p>Ja. Auf der Generator-Seite lässt sich eine ZUGFeRD-Rechnung als PDF/A-3 mit XML direkt im Browser erstellen. Der Prüfstand und der Generator sind getrennte Werkzeuge, beide ohne Upload.</p>
+          </details>
+          <details class="p-faq-item">
+            <summary>Was mache ich, wenn der Prüfstand einen Fehler meldet?</summary>
+            <p>Der Befund nennt das betroffene Feld und einen Korrekturhinweis. Korrigieren Sie die Angabe in Ihrer Rechnungssoftware, exportieren Sie die Datei erneut und lassen Sie sie noch einmal prüfen. Bei einer fehlenden Pflichtangabe ist der schnellste Weg meistens eine kurze Rückfrage beim Rechnungssteller.</p>
+          </details>
+          <details class="p-faq-item">
+            <summary>Prüft der Prüfstand offiziell nach KoSIT?</summary>
+            <p>Nein. Eine vollständige Prüfung einer E-Rechnung testet die Datei gegen die komplette KoSIT-Schematron-Regelbasis und die jeweilige Version. Dieser Prüfstand leistet eine technische Basisprüfung und zeigt klar, was er nicht abdeckt. Für eine förmliche Zertifizierung oder eine Empfängerfreigabe nutzen Sie bitte den passenden offiziellen Validator.</p>
+          </details>
+          <details class="p-faq-item">
+            <summary>Warum heißt es Basisprüfung?</summary>
+            <p>Weil wir nur Aussagen treffen, die wir tatsächlich belegen können. Die Datei wird gelesen, das Format erkannt und die zentralen Felder werden geprüft. Ob eine Rechnung auch inhaltlich und steuerlich korrekt ist, kann ein Browser-Werkzeug ohne vollständige Regelbasis nicht seriös versprechen.</p>
+          </details>
+          <details class="p-faq-item">
+            <summary>Funktioniert das auch auf dem Smartphone?</summary>
+            <p>Ja. Die Seite ist für schmale Bildschirme gebaut. Datei auswählen oder XML einfügen funktioniert im mobilen Browser genauso; die Prüfung bleibt lokal. Bei sehr großen PDFs kann das Lesen auf einem älteren Gerät einen Moment dauern.</p>
+          </details>
+          <details class="p-faq-item">
+            <summary>Speichert der Prüfstand meine Datei?</summary>
+            <p>Nein. Bei der Prüfung wird die Datei nur im Arbeitsspeicher Ihres Browsers gelesen. Es gibt keinen Server-Upload, keine Datenbank und kein Konto, in dem die Rechnung später auftaucht. Sobald Sie die Seite schließen oder neu laden, ist die Datei aus dem Speicher verschwunden.</p>
+          </details>
+          <details class="p-faq-item">
+            <summary>Kann ich mehrere Dateien nacheinander prüfen?</summary>
+            <p>Ja. Wählen Sie einfach die nächste Datei aus oder ziehen Sie sie in das Feld. Der Prüfbericht wird jeweils ersetzt. Eine Stapelverarbeitung mit mehreren Dateien gleichzeitig gibt es in dieser Basisversion nicht.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="p-cta" aria-labelledby="cta-title">
+      <div class="wrap p-cta-inner">
+        <div>
+          <div class="p-label">Nächster Schritt</div>
+          <h2 id="cta-title">Rechnung fehlt noch?</h2>
+          <p>Erstellen Sie eine ZUGFeRD-Rechnung als PDF/A-3 mit XML – kostenlos, ohne Anmeldung und ohne Upload. Danach können Sie sie direkt hier prüfen.</p>
+        </div>
+        <div class="p-cta-actions">
+          <a class="btn btn-primary" href="../index.html">E-Rechnung erstellen
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-outline-light" href="#pruefer">Zurück zum Prüfstand</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="footer-brand" href="../index.html" aria-label="RechnungKlar Startseite">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 3.8h8.3L18.5 8v12.2H6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.2 3.8V8h4.2M9 12.2h6M9 15.5h4" stroke="#c7ddcd" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span>rechnung<i>klar.</i></span>
+        </a>
+        <div class="footer-links">
+          <a href="../impressum.html">Impressum</a>
+          <a href="../datenschutz.html">Datenschutz</a>
+          <a href="../kontakt.html">Kontakt</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="footer-note">Unabhängiges E-Rechnung-Tool (Arbeitstitel)<br>Keine Steuer- oder Rechtsberatung.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/pruefer.js" defer></script>
+</body>
+</html>
