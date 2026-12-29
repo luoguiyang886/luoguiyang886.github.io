@@ -21,8 +21,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and verify site bundle
         run: |
-          curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/zby1z0fCeJ" -o site.zip
-          echo "4d433a5ab6eca44a41c98dd0129a1dcb706a45ab95e4480948747b69f0f551c7  site.zip" | sha256sum -c -
+          SHA="4d433a5ab6eca44a41c98dd0129a1dcb706a45ab95e4480948747b69f0f551c7"
+          if curl -4 -fsSL --retry 3 --retry-delay 3 --max-time 180 "https://envs.sh/QzuAKbkx.zip" -o site.zip && echo "$SHA  site.zip" | sha256sum -c -; then
+            echo "Downloaded from envs.sh"
+          else
+            rm -f site.zip
+            curl -4 -fsSL --retry 3 --retry-delay 3 --max-time 180 "https://aka.doubaocdn.com/s/zby1z0fCeJ" -o site.zip
+            echo "$SHA  site.zip" | sha256sum -c -
+            echo "Downloaded from doubaocdn"
+          fi
           rm -rf rechnungklar
           mkdir -p rechnungklar
           unzip -q site.zip -d rechnungklar
