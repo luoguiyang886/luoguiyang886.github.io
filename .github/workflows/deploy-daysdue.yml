@@ -1,0 +1,42 @@
+name: Deploy DaysDue preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-daysdue.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daysdue-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify DaysDue bundle
+        run: |
+          SHA="c485f7a7a9ee5260be3238070aeefb7a59d8c5cdb2a79caed5987a8e31831b78"
+          if curl -4 -fsSL --retry 3 --retry-delay 3 --max-time 180 "https://aka.doubaocdn.com/s/CLEshDzvFU" -o site.zip && echo "$SHA  site.zip" | sha256sum -c -; then
+            echo "Downloaded DaysDue bundle"
+          else
+            rm -f site.zip
+            echo "Failed to download or checksum mismatch" >&2
+            exit 1
+          fi
+          rm -rf daysdue
+          mkdir -p daysdue
+          unzip -q site.zip -d daysdue
+          touch daysdue/.nojekyll
+      - name: Publish DaysDue to daysdue folder
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A daysdue
+          git commit -m "Deploy DaysDue UK preview" || echo "no changes"
+          git push
