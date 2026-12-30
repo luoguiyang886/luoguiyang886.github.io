@@ -21,8 +21,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download and verify DaysDue bundle
         run: |
-          SHA="d5f63ec8998e9a613894d752b3d2d3f577f673bced89d2d7ddf974128b9d0c1d"
-          if curl -4 -fsSL --retry 3 --retry-delay 3 --max-time 180 "https://aka.doubaocdn.com/s/gzjhAk3m4k" -o site.zip && echo "$SHA  site.zip" | sha256sum -c -; then
+          SHA="8e3c60485ed5b233f5ae46d44f234c6861d5b7081ef14b2fcca89240303efb5c"
+          if curl -4 -fsSL --retry 3 --retry-delay 3 --max-time 180 "https://aka.doubaocdn.com/s/7ff1xoRStM" -o site.zip && echo "$SHA  site.zip" | sha256sum -c -; then
             echo "Downloaded DaysDue bundle"
           else
             rm -f site.zip
@@ -38,5 +38,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A daysdue
-          git commit -m "Deploy DaysDue UK preview (Bing meta)" || echo "no changes"
+          git commit -m "Deploy DaysDue UK preview (GoatCounter)" || echo "no changes"
           git push
